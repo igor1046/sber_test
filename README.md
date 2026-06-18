@@ -13,6 +13,15 @@ pip install -r requirements.txt
 python -m playwright install chromium
 ```
 
+Для macOS:
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+python -m playwright install chromium
+```
+
 ### Переменные Окружения
 
 Создайте локальный файл `.env` по примеру `.env.example`:
