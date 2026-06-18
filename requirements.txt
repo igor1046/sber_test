@@ -1,0 +1,7 @@
+allure-pytest
+playwright
+pydantic
+pytest
+pytest-playwright
+python-dotenv
+requests
