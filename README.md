@@ -83,6 +83,14 @@ pytest -m api tests/api -v
 pytest -m ui tests/ui -v
 ```
 
+Запустить UI-тесты с сохранением Playwright trace zip для каждого теста:
+
+```powershell
+pytest -m ui tests/ui -v --alluredir=allure-results
+```
+
+По умолчанию `UI_TRACE=always`: trace zip сохраняется для каждого UI-теста. Также доступны значения `on-failure` и `off`.
+
 Запустить все тесты с Allure results:
 
 ```powershell
@@ -96,6 +104,14 @@ allure serve allure-results
 ```
 
 Для команды `allure serve` должен быть установлен Allure CLI.
+
+Открыть Playwright trace zip локально:
+
+```powershell
+python -m playwright show-trace test-results/traces/<trace>.zip
+```
+
+Trace zip также можно открыть через [trace.playwright.dev](https://trace.playwright.dev). В Trace Viewer доступны timeline выполнения, действия браузера, DOM-снимки, консоль и сетевые запросы в каждый момент теста.
 
 ## Структура
 
@@ -217,7 +233,7 @@ UI-тесты проверяют позитивный и негативный с
 
 В `tests/ui/conftest.py` определена собственная фикстура `page`. Она запускает Chromium в headed-режиме, создает новый контекст и новую страницу для каждого теста:
 
-Если UI-тест падает, скриншот страницы прикладывается к Allure-отчету.
+Если UI-тест падает, скриншот страницы прикладывается к Allure-отчету. Playwright tracing включается переменной `UI_TRACE`; сохраненные zip-файлы складываются в `test-results/traces/` и прикладываются к Allure как `playwright-trace.zip`.
 
 ## Маркеры Pytest
 
